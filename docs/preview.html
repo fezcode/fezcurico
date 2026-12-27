@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>fez-cursors preview</title>
+<style>
+:root{--bg:#e9edf0;--panel:#f8fafb;--ink:#1c2733;--soft:#566473;--line:#cbd3da;--act:#1f5fbf;--lt:#fbfcfd;--dk:#1d2229}
+@media (prefers-color-scheme:dark){:root{--bg:#2a3038;--panel:#343b45;--ink:#eef2f5;--soft:#b0bbc6;--line:#4a5461;--act:#7fb2ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:28px 24px 72px}
+h1{font:600 30px/1.2 "Segoe UI Variable Display","Segoe UI",sans-serif;margin:0 0 6px;text-wrap:balance}
+.lead{margin:0;color:var(--soft);max-width:66ch}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;background:var(--bg);padding:14px 0;margin:10px 0 6px;border-bottom:1px solid var(--line)}
+.grp{display:flex;align-items:center;gap:6px}
+.grp span{color:var(--soft);margin-right:4px}
+button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 12px}
+button:hover{border-color:var(--act)}
+button:focus-visible{outline:2px solid var(--act);outline-offset:2px}
+button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:var(--panel)}
+.pack{display:grid;grid-template-columns:250px 1fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}
+.tiles{align-content:start}
+.pack,.pack *{cursor:none}
+.pack h2{font:600 23px/1.2 "Segoe UI Variable Display","Segoe UI",sans-serif;margin:12px 0 4px}
+.pack p{margin:0 0 12px;color:var(--soft);font-size:15px}
+.hero{width:250px;height:210px;border-radius:10px;display:grid;place-items:center}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}
+.tile{border-radius:10px;overflow:hidden;background:var(--panel);display:flex;flex-direction:column}
+.art{flex:1;min-height:104px;display:grid;place-items:center}
+.cap{padding:5px 10px 7px;font-size:13px;line-height:1.3}
+canvas{display:block}
+.split{background:linear-gradient(115deg,var(--lt) 50%,var(--dk) 50.2%)}
+.light{background:var(--lt)}.dark{background:var(--dk)}
+.busy{background:
+ repeating-linear-gradient(38deg,#0000 0 13px,#fff6 13px 17px),
+ repeating-linear-gradient(-52deg,#0000 0 19px,#0b2c4a77 19px 26px),
+ linear-gradient(120deg,#d98452,#5d9a6b 38%,#3f7fae 66%,#c9b26a)}
+#ptr{position:fixed;left:0;top:0;pointer-events:none;z-index:99;display:none}
+@media(max-width:900px){.pack{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<h1>Try the pointers</h1>
+<p class="lead">Move your mouse into a pack and it becomes your pointer. Hover a tile to try that one. Nothing is installed from this page.</p>
+<div class="bar">
+  <div class="grp" id="bgs"><span>Background</span></div>
+  <div class="grp" id="szs"><span>Size</span></div>
+  <button id="pause" aria-pressed="false">Pause motion</button>
+</div>
+<div id="packs"></div>
+</main>
+<canvas id="ptr"></canvas>
+<script src="../src/art.js"></script>
+<script>
+const {PACKS,ROLES,hotspot,paint}=FezCursors;
+function show(cv,p,role,t,px){const n=Math.round(px*(devicePixelRatio||1));if(cv.width!==n){cv.width=cv.height=n;cv.style.width=cv.style.height=px+'px'}paint(cv.getContext('2d'),p,role,t,n)}
+let size=32,bg='split',paused=false,clock=0,last=0,hover=null;
+const live=[],box=document.getElementById('packs'),ptr=document.getElementById('ptr');
+PACKS.forEach(p=>{
+  const s=document.createElement('section');s.className='pack';s.dataset.pack=p.id;
+  s.innerHTML=`<div><div class="hero bg"><canvas></canvas></div><h2>${p.name}</h2><p>${p.text}</p></div><div class="tiles">${ROLES.map(r=>`<div class="tile" data-role="${r.id}"><div class="art bg"><canvas></canvas></div><div class="cap">${r.label}</div></div>`).join('')}</div>`;
+  box.append(s);live.push({cv:s.querySelector('.hero canvas'),p,role:'arrow',px:()=>176});
+  s.querySelectorAll('.tile').forEach(t=>live.push({cv:t.querySelector('canvas'),p,role:t.dataset.role,px:()=>size}));
+  s.addEventListener('pointermove',e=>{const t=e.target.closest('.tile');hover={p,role:t?t.dataset.role:'arrow',x:e.clientX,y:e.clientY};place()});
+  s.addEventListener('pointerleave',()=>{hover=null;ptr.style.display='none'});
+});
+function place(){const h=hotspot(hover.p,hover.role);ptr.style.display='block';ptr.style.transform=`translate(${hover.x-h[0]*size/64}px,${hover.y-h[1]*size/64}px)`}
+function group(id,opts,get,set){const g=document.getElementById(id);opts.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>{set(v);sync()};b.v=v;g.append(b)});const sync=()=>{g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.v===get()));document.querySelectorAll('.bg').forEach(e=>{e.classList.remove('split','light','dark','busy');e.classList.add(bg)});draw(true)};return sync}
+function draw(all){live.forEach(l=>{const r=l.cv.getBoundingClientRect();if(all||(r.bottom>0&&r.top<innerHeight))show(l.cv,l.p,l.role,(clock/l.p.ms)%1,l.px())});if(hover)show(ptr,hover.p,hover.role,(clock/hover.p.ms)%1,size)}
+const q=new URLSearchParams(location.search);if(q.has('t')){clock=+q.get('t');paused=true}if(q.has('size'))size=+q.get('size');if(q.has('bg'))bg=q.get('bg');
+const s1=group('bgs',[['split','Half and half'],['light','Light'],['dark','Dark'],['busy','Busy']],()=>bg,v=>bg=v);
+const s2=group('szs',[[32,'32'],[48,'48'],[64,'64'],[96,'96'],[128,'128']],()=>size,v=>size=v);s1();s2();
+const pb=document.getElementById('pause');pb.setAttribute('aria-pressed',paused);pb.onclick=()=>{paused=!paused;pb.setAttribute('aria-pressed',paused)};
+requestAnimationFrame(function f(n){requestAnimationFrame(f);if(n-last<32)return;const d=Math.min(100,n-last);last=n;if(!paused)clock+=d;if(!paused||hover)draw(false)});
+</script>
+</body>
+</html>

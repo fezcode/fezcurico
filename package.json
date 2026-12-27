@@ -1,0 +1,18 @@
+{
+  "name": "fez-cursors",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Four animated mouse pointer packs for Windows: Shard, Pinwheel, Koi and Dewdrop",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "build": "node build.mjs",
+    "previews": "node tools/previews.mjs",
+    "test": "powershell -NoProfile -ExecutionPolicy Bypass -File tests/pointers.tests.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File tests/install.tests.ps1"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "@napi-rs/image": "^1.17.0",
+    "node-webpmux": "^3.2.1"
+  }
+}
