@@ -1,16 +1,17 @@
 <#
 .SYNOPSIS
-  Installs the Shard, Pinwheel, Koi and Dewdrop animated mouse pointers and switches to one of them.
+  Installs the ten packs of animated mouse pointers and switches to one of them.
 
 .DESCRIPTION
   1. Copies the pointers to %LOCALAPPDATA%\fezcurico, so this folder can be deleted afterwards.
-  2. Adds all four packs to the list in Mouse Properties > Pointers.
+  2. Adds all ten packs to the list in Mouse Properties > Pointers.
   3. Saves the pointers you use now, then switches to the pack you choose. uninstall.ps1 puts yours back.
 
   Only your own user account changes. No admin rights needed. Run it again any time to switch packs.
 
 .PARAMETER Pack
-  Shard, Pinwheel, Koi or Dewdrop. Leave it out to choose from a menu.
+  Shard, Pinwheel, Koi, Dewdrop, Mochi, Liftoff, Runestone, Clockwork, Aurora or Arcade.
+  Leave it out to choose from a menu.
 
 .PARAMETER NoSwitch
   Add the packs to Mouse Properties but keep the current pointers.
@@ -26,7 +27,7 @@
 #>
 [CmdletBinding()]
 param(
-  [ValidateSet('Shard', 'Pinwheel', 'Koi', 'Dewdrop')][string]$Pack,
+  [ValidateSet('Shard', 'Pinwheel', 'Koi', 'Dewdrop', 'Mochi', 'Liftoff', 'Runestone', 'Clockwork', 'Aurora', 'Arcade')][string]$Pack,
   [switch]$NoSwitch,
   [string]$Destination,
   [string]$RegistryPath
@@ -51,13 +52,13 @@ foreach ($name in $PackNames) {
 
 if (-not $Pack -and -not $NoSwitch) {
   Write-Host 'Which pointers do you want?'
-  for ($i = 0; $i -lt $PackNames.Count; $i++) { Write-Host "  $($i + 1). $($PackNames[$i])" }
-  Write-Host '  Enter: add all four, keep my current pointers'
+  for ($i = 0; $i -lt $PackNames.Count; $i++) { Write-Host "  $("$($i + 1)".PadLeft(2)). $($PackNames[$i])" }
+  Write-Host '  Enter: add all of them, keep my current pointers'
   while ($true) {
     $answer = "$(Read-Host 'Number')".Trim()
     if (-not $answer) { $NoSwitch = $true; break }
-    if ($answer -match '^[1-4]$') { $Pack = $PackNames[[int]$answer - 1]; break }
-    Write-Host 'Type a number from 1 to 4, or press Enter.'
+    if ($answer -match '^\d{1,2}$' -and [int]$answer -in 1..$PackNames.Count) { $Pack = $PackNames[[int]$answer - 1]; break }
+    Write-Host "Type a number from 1 to $($PackNames.Count), or press Enter."
   }
 }
 

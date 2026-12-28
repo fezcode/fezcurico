@@ -1,5 +1,5 @@
-# Shared by install.ps1 and uninstall.ps1.
-$PackNames = 'Shard', 'Pinwheel', 'Koi', 'Dewdrop'
+# Shared by the install and uninstall scripts.
+$PackNames = 'Shard', 'Pinwheel', 'Koi', 'Dewdrop', 'Mochi', 'Liftoff', 'Runestone', 'Clockwork', 'Aurora', 'Arcade'
 
 # Registry value name -> file name, in the order Windows lists the pointers in a scheme.
 $Pointers = [ordered]@{

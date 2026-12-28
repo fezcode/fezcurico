@@ -35,7 +35,7 @@ try {
   Write-Host 'Add without switching'
   Install @{ NoSwitch = $true }
   Check 'current pointers unchanged' ((Snapshot $key) -eq $before)
-  Check 'four packs listed' (@($PackNames | Where-Object { Get-RawValue "$key\Schemes" $_ }).Count -eq 4)
+  Check 'all packs listed' (@($PackNames | Where-Object { Get-RawValue "$key\Schemes" $_ }).Count -eq $PackNames.Count)
 
   Write-Host 'Switch to Koi, then to Shard'
   Install @{ Pack = 'Koi' }

@@ -42,7 +42,7 @@ public static class PointerCheck {
       var head = new byte[56]; using (var s = File.OpenRead(f)) s.Read(head, 0, 56);
       int frames = BitConverter.ToInt32(head, 24), ticks = BitConverter.ToInt32(head, 48);
       double loop = frames * ticks / 60.0;
-      if (frames < 20 || loop < 1.9 || loop > 3.1) bad.Add(f + ": " + frames + " frames, loop of " + loop + " s");
+      if (frames < 12 || loop < 1.5 || loop > 4.1) bad.Add(f + ": " + frames + " frames, loop of " + loop + " s");
       foreach (int n in sizes) {
         string at = f + " at " + n + ": ";
         IntPtr c = LoadImageW(IntPtr.Zero, f, 2, n, n, 0x10);

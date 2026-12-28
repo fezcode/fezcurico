@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" stroke-miterlimit="10">
+<title>Pinwheel: Network</title>
+<defs>
+<filter id="d1" x="-10" y="-10" width="84" height="84" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="1.2" stdDeviation="1.3" flood-color="#0c1630" flood-opacity="0.42"/></filter>
+<clipPath id="d2" clipPathUnits="userSpaceOnUse"><path d="M22.53 53.87L41.55 53.87C42.72 53.87 43.68 54.82 43.68 56L43.68 56.1C43.68 57.27 42.72 58.23 41.55 58.23L22.53 58.23C21.36 58.23 20.4 57.27 20.4 56.1L20.4 56C20.4 54.82 21.36 53.87 22.53 53.87ZM29.13 49.5L34.95 49.5L35.92 54.84L28.16 54.84Z"/></clipPath>
+<clipPath id="d3" clipPathUnits="userSpaceOnUse"><path d="M53.38 29.13C53.38 40.92 43.83 50.47 32.04 50.47C20.25 50.47 10.7 40.92 10.7 29.13C10.7 17.34 20.25 7.79 32.04 7.79C43.83 7.79 53.38 17.34 53.38 29.13"/></clipPath>
+</defs>
+<path d="M22.53 53.87L41.55 53.87C42.72 53.87 43.68 54.82 43.68 56L43.68 56.1C43.68 57.27 42.72 58.23 41.55 58.23L22.53 58.23C21.36 58.23 20.4 57.27 20.4 56.1L20.4 56C20.4 54.82 21.36 53.87 22.53 53.87ZM29.13 49.5L34.95 49.5L35.92 54.84L28.16 54.84Z" fill="#687181" filter="url(#d1)"/>
+<g clip-path="url(#d2)"><path d="M32.04 1L63.08 1L63.08 63.08L26.22 63.08Z" fill="#586273"/>
+</g><path d="M53.38 29.13C53.38 40.92 43.83 50.47 32.04 50.47C20.25 50.47 10.7 40.92 10.7 29.13C10.7 17.34 20.25 7.79 32.04 7.79C43.83 7.79 53.38 17.34 53.38 29.13" fill="#2f6fe0" filter="url(#d1)"/>
+<g clip-path="url(#d3)"><path d="M8.76 14.58L24.28 8.76L31.07 17.49L22.34 27.19L12.64 25.25Z" fill="#22a884"/>
+<path d="M31.07 17.49L22.34 27.19L27.19 18.46Z" fill="#208e76"/>
+<path d="M33.98 30.1L46.59 25.25L54.35 33.01L43.68 45.62L35.92 41.74Z" fill="#22a884"/>
+<path d="M37.86 8.76L47.56 13.61L42.71 19.43L35.92 15.55Z" fill="#ffc62e"/>
+<path d="M39.8 1L63.08 1L63.08 59.2L24.28 59.2Z" fill="#16243d" fill-opacity="0.18"/>
+</g>
+</svg>

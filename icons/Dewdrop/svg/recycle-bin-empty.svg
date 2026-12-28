@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" stroke-miterlimit="10">
+<title>Dewdrop: Recycle Bin, empty</title>
+<defs>
+<filter id="d1" x="-10" y="-10" width="84" height="84" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="1.3" stdDeviation="1.25" flood-color="#08101e" flood-opacity="0.38"/></filter>
+<clipPath id="d2" clipPathUnits="userSpaceOnUse"><path d="M13.13 20.4L50.95 20.4L46.59 55.8L44.65 57.74L19.43 57.74L17.49 55.8Z"/></clipPath>
+<linearGradient id="d3" x1="0" y1="53" x2="0" y2="63" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0.97 0 0 0.97 1 1)"><stop offset="0" stop-color="#ffb02e"/><stop offset="0.5" stop-color="#ff5a5f"/><stop offset="1" stop-color="#d42a9b"/></linearGradient>
+<clipPath id="d4" clipPathUnits="userSpaceOnUse"><path d="M12.35 14.09L51.73 14.09C53.45 14.09 54.83 15.48 54.84 17.2L54.84 18.27C54.84 19.98 53.45 21.37 51.73 21.37L12.35 21.37C10.63 21.37 9.24 19.98 9.24 18.27L9.24 17.2C9.24 15.48 10.63 14.09 12.35 14.09Z"/></clipPath>
+</defs>
+<path d="M13.13 20.4L50.95 20.4L46.59 55.8L44.65 57.74L19.43 57.74L17.49 55.8Z" fill="none" stroke="#2a1746" stroke-width="5.82" stroke-linecap="round" stroke-linejoin="round" filter="url(#d1)"/>
+<path d="M13.13 20.4L50.95 20.4L46.59 55.8L44.65 57.74L19.43 57.74L17.49 55.8Z" fill="none" stroke="#2a1746" stroke-width="5.82" stroke-linejoin="round"/>
+<path d="M13.13 20.4L50.95 20.4L46.59 55.8L44.65 57.74L19.43 57.74L17.49 55.8Z" fill="none" stroke="#ffffff" stroke-width="2.52" stroke-linejoin="round"/>
+<g clip-path="url(#d2)"><path d="M13.13 20.4L50.95 20.4L46.59 55.8L44.65 57.74L19.43 57.74L17.49 55.8Z" fill="#fff3ec"/>
+<path d="M-2.88 68.9L-2.88 48.32L-0.94 48.04L1 47.95L2.94 48.04L4.88 48.32L6.82 48.75L8.76 49.29L10.7 49.89L12.64 50.49L14.58 51.03L16.52 51.46L18.46 51.73L20.4 51.83L22.34 51.73L24.28 51.46L26.22 51.03L28.16 50.49L30.1 49.89L32.04 49.29L33.98 48.75L35.92 48.32L37.86 48.04L39.8 47.95L41.74 48.04L43.68 48.32L45.62 48.75L47.56 49.29L49.5 49.89L51.44 50.49L53.38 51.03L55.32 51.46L57.26 51.73L59.2 51.83L61.14 51.73L63.08 51.46L65.02 51.03L66.96 50.49L66.96 68.9Z" fill="#ffb02e" fill-opacity="0.6"/>
+<path d="M-2.88 68.9L-2.88 54.26L-0.94 54.35L1 54.26L2.94 53.98L4.88 53.55L6.82 53.01L8.76 52.41L10.7 51.81L12.64 51.27L14.58 50.84L16.52 50.56L18.46 50.47L20.4 50.56L22.34 50.84L24.28 51.27L26.22 51.81L28.16 52.41L30.1 53.01L32.04 53.55L33.98 53.98L35.92 54.26L37.86 54.35L39.8 54.26L41.74 53.98L43.68 53.55L45.62 53.01L47.56 52.41L49.5 51.81L51.44 51.27L53.38 50.84L55.32 50.56L57.26 50.47L59.2 50.56L61.14 50.84L63.08 51.27L65.02 51.81L66.96 52.41L66.96 68.9Z" fill="url(#d3)"/>
+<path d="M13.13 20.4L50.95 20.4L46.59 55.8L44.65 57.74L19.43 57.74L17.49 55.8Z" fill="none" stroke="#ffffff" stroke-opacity="0.69" stroke-width="4.46" stroke-linejoin="round"/>
+</g><path d="M12.35 14.09L51.73 14.09C53.45 14.09 54.83 15.48 54.84 17.2L54.84 18.27C54.84 19.98 53.45 21.37 51.73 21.37L12.35 21.37C10.63 21.37 9.24 19.98 9.24 18.27L9.24 17.2C9.24 15.48 10.63 14.09 12.35 14.09Z" fill="none" stroke="#2a1746" stroke-width="5.82" stroke-linecap="round" stroke-linejoin="round" filter="url(#d1)"/>
+<path d="M12.35 14.09L51.73 14.09C53.45 14.09 54.83 15.48 54.84 17.2L54.84 18.27C54.84 19.98 53.45 21.37 51.73 21.37L12.35 21.37C10.63 21.37 9.24 19.98 9.24 18.27L9.24 17.2C9.24 15.48 10.63 14.09 12.35 14.09Z" fill="none" stroke="#2a1746" stroke-width="5.82" stroke-linejoin="round"/>
+<path d="M12.35 14.09L51.73 14.09C53.45 14.09 54.83 15.48 54.84 17.2L54.84 18.27C54.84 19.98 53.45 21.37 51.73 21.37L12.35 21.37C10.63 21.37 9.24 19.98 9.24 18.27L9.24 17.2C9.24 15.48 10.63 14.09 12.35 14.09Z" fill="none" stroke="#ffffff" stroke-width="2.52" stroke-linejoin="round"/>
+<g clip-path="url(#d4)"><path d="M12.35 14.09L51.73 14.09C53.45 14.09 54.83 15.48 54.84 17.2L54.84 18.27C54.84 19.98 53.45 21.37 51.73 21.37L12.35 21.37C10.63 21.37 9.24 19.98 9.24 18.27L9.24 17.2C9.24 15.48 10.63 14.09 12.35 14.09Z" fill="#fff3ec"/>
+<path d="M12.35 14.09L51.73 14.09C53.45 14.09 54.83 15.48 54.84 17.2L54.84 18.27C54.84 19.98 53.45 21.37 51.73 21.37L12.35 21.37C10.63 21.37 9.24 19.98 9.24 18.27L9.24 17.2C9.24 15.48 10.63 14.09 12.35 14.09Z" fill="none" stroke="#ffffff" stroke-opacity="0.69" stroke-width="4.46" stroke-linejoin="round"/>
+</g><path d="M18.46 27.19L20.4 44.65" fill="none" stroke="#ffffff" stroke-opacity="0.87" stroke-width="2.33" stroke-linecap="round"/>
+</svg>

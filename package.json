@@ -1,14 +1,14 @@
 {
   "name": "fezcurico",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Four animated mouse pointer packs for Windows: Shard, Pinwheel, Koi and Dewdrop",
+  "description": "Ten animated mouse pointer packs and four icon sets for Windows",
   "license": "MIT",
   "type": "commonjs",
   "scripts": {
-    "build": "node build.mjs",
+    "build": "node build.mjs && node build-icons.mjs",
     "previews": "node tools/previews.mjs",
-    "test": "powershell -NoProfile -ExecutionPolicy Bypass -File tests/pointers.tests.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File tests/install.tests.ps1"
+    "test": "powershell -NoProfile -ExecutionPolicy Bypass -File tests/pointers.tests.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File tests/install.tests.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File tests/icons.tests.ps1"
   },
   "devDependencies": {
     "@napi-rs/canvas": "^1.2.1",

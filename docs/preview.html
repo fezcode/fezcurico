@@ -38,25 +38,39 @@ canvas{display:block}
  linear-gradient(120deg,#d98452,#5d9a6b 38%,#3f7fae 66%,#c9b26a)}
 #ptr{position:fixed;left:0;top:0;pointer-events:none;z-index:99;display:none}
 @media(max-width:900px){.pack{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sec{font:600 25px/1.2 "Segoe UI Variable Display","Segoe UI",sans-serif;margin:34px 0 6px;scroll-margin-top:76px}
+a{color:var(--act)}
+.set{padding:24px 0;border-bottom:1px solid var(--line)}
+.set h3{font:600 23px/1.2 "Segoe UI Variable Display","Segoe UI",sans-serif;margin:0 0 4px}
+.set p{margin:0 0 14px;color:var(--soft);max-width:66ch}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:12px}
+.icons .art{padding:16px 0 12px;gap:12px}
+.icons .row{display:flex;gap:16px;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
 <main>
-<h1>Try the pointers</h1>
+<h1>Try the pointers, see the icons</h1>
 <p class="lead">Move your mouse into a pack and it becomes your pointer. Hover a tile to try that one. Nothing is installed from this page.</p>
 <div class="bar">
   <div class="grp" id="bgs"><span>Background</span></div>
   <div class="grp" id="szs"><span>Size</span></div>
+  <a href="#pointers">Pointers</a><a href="#icons">Icons</a>
   <button id="pause" aria-pressed="false">Pause motion</button>
 </div>
+<h2 class="sec" id="pointers">Pointers</h2>
 <div id="packs"></div>
+<h2 class="sec" id="icons">Icons</h2>
+<p class="lead">Each icon at 96 pixels, then 48, 32 and 16.</p>
+<div id="sets"></div>
 </main>
 <canvas id="ptr"></canvas>
 <script src="../src/art.js"></script>
+<script src="../src/icons.js"></script>
 <script>
-const {PACKS,ROLES,hotspot,paint}=Fezcurico;
+const {PACKS,ROLES,hotspot,paint,ICON_SETS,ICONS,paintIcon}=Fezcurico;
 function show(cv,p,role,t,px){const n=Math.round(px*(devicePixelRatio||1));if(cv.width!==n){cv.width=cv.height=n;cv.style.width=cv.style.height=px+'px'}paint(cv.getContext('2d'),p,role,t,n)}
-let size=32,bg='split',paused=false,clock=0,last=0,hover=null;
+let size=32,bg='split',paused=matchMedia('(prefers-reduced-motion:reduce)').matches,clock=0,last=0,hover=null;
 const live=[],box=document.getElementById('packs'),ptr=document.getElementById('ptr');
 PACKS.forEach(p=>{
   const s=document.createElement('section');s.className='pack';s.dataset.pack=p.id;
@@ -66,6 +80,10 @@ PACKS.forEach(p=>{
   s.addEventListener('pointermove',e=>{const t=e.target.closest('.tile');hover={p,role:t?t.dataset.role:'arrow',x:e.clientX,y:e.clientY};place()});
   s.addEventListener('pointerleave',()=>{hover=null;ptr.style.display='none'});
 });
+ICON_SETS.forEach(s=>{const e=document.createElement('section');e.className='set';
+  e.innerHTML=`<h3>${s.name}</h3><p>${s.text}</p><div class="icons">${ICONS.map(i=>`<div class="tile"><div class="art bg"><canvas data-i="${i.id}" data-px="96"></canvas><div class="row">${[48,32,16].map(n=>`<canvas data-i="${i.id}" data-px="${n}"></canvas>`).join('')}</div></div><div class="cap">${i.label}</div></div>`).join('')}</div>`;
+  document.getElementById('sets').append(e);
+  e.querySelectorAll('canvas').forEach(v=>{const px=+v.dataset.px,n=Math.round(px*(devicePixelRatio||1));v.width=v.height=n;v.style.width=v.style.height=px+'px';paintIcon(v.getContext('2d'),s,v.dataset.i,n)})});
 function place(){const h=hotspot(hover.p,hover.role);ptr.style.display='block';ptr.style.transform=`translate(${hover.x-h[0]*size/64}px,${hover.y-h[1]*size/64}px)`}
 function group(id,opts,get,set){const g=document.getElementById(id);opts.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>{set(v);sync()};b.v=v;g.append(b)});const sync=()=>{g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.v===get()));document.querySelectorAll('.bg').forEach(e=>{e.classList.remove('split','light','dark','busy');e.classList.add(bg)});draw(true)};return sync}
 function draw(all){live.forEach(l=>{const r=l.cv.getBoundingClientRect();if(all||(r.bottom>0&&r.top<innerHeight))show(l.cv,l.p,l.role,(clock/l.p.ms)%1,l.px())});if(hover)show(ptr,hover.p,hover.role,(clock/hover.p.ms)%1,size)}
