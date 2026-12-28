@@ -1,4 +1,4 @@
-# Runs install.ps1 and uninstall.ps1 against a throwaway registry key and folder.
+# Runs install-pointers.ps1 and uninstall-pointers.ps1 against a throwaway registry key and folder.
 # The real pointer settings are only read, to prove they didn't change.
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot
@@ -17,8 +17,8 @@ function Snapshot($path) {
   $k = Get-Item -LiteralPath $path
   ($k.GetValueNames() | Sort-Object | ForEach-Object { "$_|$($k.GetValueKind($_))|$($k.GetValue($_, $null, 'DoNotExpandEnvironmentNames'))" }) -join "`n"
 }
-function Install($opts) { & (Join-Path $repo 'install.ps1') -Destination $dest -RegistryPath $key @opts *> $null }
-function Uninstall { & (Join-Path $repo 'uninstall.ps1') -Destination $dest -RegistryPath $key *> $null }
+function Install($opts) { & (Join-Path $repo 'tools\install-pointers.ps1') -Destination $dest -RegistryPath $key @opts *> $null }
+function Uninstall { & (Join-Path $repo 'tools\uninstall-pointers.ps1') -Destination $dest -RegistryPath $key *> $null }
 
 $liveBefore = Snapshot $LiveRegistryPath
 try {

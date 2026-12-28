@@ -1,5 +1,5 @@
 /* Every icon of every set, drawn as shapes on a 64 x 64 grid. Load art.js first.
-   Used by build-icons.mjs (Node) to make the ICO, PNG and SVG files and by docs/preview.html (browser). */
+   Used by tools/build-icons.mjs (Node) to make the ICO, PNG and SVG files and by docs/preview.html (browser). */
 (root=>{
 const {TAU,sin,cos,mix,poly,join,circ,rr,ell,fill,at,clip,shine,iri,gem,PC,DW,WARM,KO,K1,K2,fish,petals}=root.Fezcurico.kit;
 const ICONS=[

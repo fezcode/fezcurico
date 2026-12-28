@@ -11,7 +11,7 @@ $Pointers = [ordered]@{
 
 $LiveRegistryPath = 'HKCU:\Control Panel\Cursors'
 $FolderName = 'fezcurico'
-$OldFolderName = 'fez-cursors'   # the project's first name; install.ps1 moves such an install over
+$OldFolderName = 'fez-cursors'   # the project's first name; install-pointers.ps1 moves such an install over
 
 function Write-Step($msg) { Write-Host "==> $msg" -ForegroundColor Cyan }
 

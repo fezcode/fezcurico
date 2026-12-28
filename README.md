@@ -129,7 +129,7 @@ You need Windows 10 or 11. [Download the ZIP](https://github.com/fezcode/fezcuri
 Double-click **install-pointers.cmd** and choose a pack. Or from a terminal:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\install.ps1 -Pack Koi
+.\install-pointers.cmd -Pack Koi
 ```
 
 `-Pack` takes the name of any pack. Use `-NoSwitch` to add the packs without changing your current pointers.
@@ -145,7 +145,7 @@ The script copies the pointers to `%LOCALAPPDATA%\fezcurico`, adds all ten packs
 Double-click **install-icons.cmd** and choose a set. Or from a terminal:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\install-icons.ps1 -Set Koi
+.\install-icons.cmd -Set Koi
 ```
 
 This changes This PC, Network, your user folder, the Recycle Bin, your fixed drives, and Documents, Downloads, Pictures, Music and Videos. It saves the icons you have now, only changes your own user account and needs no admin rights.
@@ -214,11 +214,11 @@ Everything is drawn by code: the pointers in [`src/art.js`](src/art.js) and the 
 
 ```powershell
 npm install
-npm run build              # everything, a few minutes
-node build.mjs koi         # one pointer pack
-node build.mjs koi arrow   # one pointer
-node build-icons.mjs       # the icons, in all three formats
-npm run previews           # the pictures on this page
+npm run build                               # everything, a few minutes
+node tools/build-pointers.mjs koi           # one pointer pack
+node tools/build-pointers.mjs koi arrow     # one pointer
+node tools/build-icons.mjs                  # the icons, in all three formats
+npm run previews                            # the pictures on this page
 npm test
 ```
 

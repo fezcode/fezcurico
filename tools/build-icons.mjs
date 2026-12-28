@@ -1,11 +1,11 @@
 // Draws every icon and writes icons/<Set>/ico/*.ico, icons/<Set>/png/<size>/*.png and icons/<Set>/svg/*.svg
-//   node build-icons.mjs
+//   node tools/build-icons.mjs
 import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { bitmap } from './tools/bitmap.mjs';
-import { SvgContext, SvgPath } from './tools/svg.mjs';
+import { bitmap } from './bitmap.mjs';
+import { SvgContext, SvgPath } from './svg.mjs';
 
 const require = createRequire(import.meta.url);
 const { createCanvas, Path2D } = require('@napi-rs/canvas');
@@ -13,7 +13,7 @@ const { losslessCompressPngSync } = require('@napi-rs/image');
 // The drawings are loaded twice: once with real canvas paths, once with paths that can be written as SVG.
 function load(Path) {
   globalThis.Path2D = Path;
-  for (const f of ['./src/art.js', './src/icons.js']) { delete require.cache[require.resolve(f)]; require(f); }
+  for (const f of ['../src/art.js', '../src/icons.js']) { delete require.cache[require.resolve(f)]; require(f); }
   return globalThis.Fezcurico;
 }
 const forSvg = load(SvgPath), { ICON_SETS, ICONS, paintIcon } = load(Path2D);
@@ -39,7 +39,7 @@ function ico(set, icon) {
 }
 
 for (const set of ICON_SETS) {
-  const dir = fileURLToPath(new URL(`icons/${set.name}/`, import.meta.url));
+  const dir = fileURLToPath(new URL(`../icons/${set.name}/`, import.meta.url));
   const write = (folder, name, data) => { mkdirSync(join(dir, folder), { recursive: true }); writeFileSync(join(dir, folder, name), data); };
   for (const icon of ICONS) {
     write('ico', icon.file + '.ico', ico(set, icon));

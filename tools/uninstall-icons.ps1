@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Puts back the icons you had before install-icons.ps1.
+  Puts back the icons you had before install-icons.cmd.
 
 .DESCRIPTION
   An icon you've changed yourself since then stays as it is. If plain folders were changed too, Windows asks for
@@ -19,8 +19,8 @@
 param([string]$Destination, [string]$SoftwarePath, [Collections.IDictionary]$Folders)
 
 $ErrorActionPreference = 'Stop'
-. (Join-Path $PSScriptRoot 'tools\common.ps1')
-. (Join-Path $PSScriptRoot 'tools\icons.ps1')
+. (Join-Path $PSScriptRoot 'common.ps1')
+. (Join-Path $PSScriptRoot 'icons.ps1')
 if (-not $SoftwarePath) { $SoftwarePath = $LiveSoftwarePath }
 if (-not $Destination) { $Destination = $IconFolder }
 if (-not $Folders) { $Folders = Get-UserFolders }
@@ -43,7 +43,7 @@ if (Test-OurIcon $bin.Shown) { Set-BinPicture $places $bin }
 
 if ($SoftwarePath -eq $LiveSoftwarePath -and (Test-Path -LiteralPath "$env:ProgramData\$FolderName\previous.json")) {
   Write-Step 'Putting plain folders back. Windows will ask for approval.'
-  $run = '-NoProfile -ExecutionPolicy Bypass -File "{0}" -Restore' -f (Join-Path $PSScriptRoot 'tools\plain-folders.ps1')
+  $run = '-NoProfile -ExecutionPolicy Bypass -File "{0}" -Restore' -f (Join-Path $PSScriptRoot 'plain-folders.ps1')
   try { Start-Process powershell -ArgumentList $run -Verb RunAs -WindowStyle Hidden -Wait }
   catch { Write-Warning 'Plain folders still have the new picture, because the approval was declined. Run this again to put them back.' }
 }

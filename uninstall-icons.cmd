@@ -1,4 +1,9 @@
 @echo off
-powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0uninstall-icons.ps1" %*
-echo.
-pause
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\uninstall-icons.ps1" %*
+set "code=%errorlevel%"
+rem Double-clicked: keep the window open so the result can be read.
+if "%~1"=="" (
+  echo.
+  pause
+)
+exit /b %code%

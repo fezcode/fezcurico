@@ -4,7 +4,7 @@
 
 .DESCRIPTION
   1. Copies the icons to %LOCALAPPDATA%\fezcurico\icons, so this folder can be deleted afterwards.
-  2. Saves the icons you have now. uninstall-icons.ps1 puts them back.
+  2. Saves the icons you have now. uninstall-icons.cmd puts them back.
   3. Sets the icons of This PC, Network, your user folder, the Recycle Bin, fixed drives, and Documents, Downloads,
      Pictures, Music and Videos. Only your own user account changes. No admin rights needed.
 
@@ -27,7 +27,7 @@
   Folder name in the set -> folder to change. For tests.
 
 .EXAMPLE
-  powershell -ExecutionPolicy Bypass -File .\install-icons.ps1 -Set Koi
+  .\install-icons.cmd -Set Koi
 #>
 [CmdletBinding()]
 param(
@@ -39,8 +39,9 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-. (Join-Path $PSScriptRoot 'tools\common.ps1')
-. (Join-Path $PSScriptRoot 'tools\icons.ps1')
+$repo = Split-Path $PSScriptRoot
+. (Join-Path $PSScriptRoot 'common.ps1')
+. (Join-Path $PSScriptRoot 'icons.ps1')
 if (-not $SoftwarePath) { $SoftwarePath = $LiveSoftwarePath }
 if (-not $Destination) { $Destination = $IconFolder }
 if (-not $Folders) { $Folders = Get-UserFolders }
@@ -61,7 +62,7 @@ if (-not $Set) {
 }
 
 foreach ($name in @($places.Icon) + 'folder' | Select-Object -Unique) {
-  if (-not (Test-Path -LiteralPath (Join-Path $PSScriptRoot "icons\$Set\ico\$name.ico"))) {
+  if (-not (Test-Path -LiteralPath (Join-Path $repo "icons\$Set\ico\$name.ico"))) {
     Write-Host "error: icons\$Set\ico\$name.ico is missing. Download the whole repository, or run 'npm install' and 'npm run build'." -ForegroundColor Red
     exit 1
   }
@@ -70,7 +71,7 @@ foreach ($name in @($places.Icon) + 'folder' | Select-Object -Unique) {
 Write-Step "Copying the icons to $folder"
 $target = Join-Path $folder $Set
 New-Item -ItemType Directory -Path $target -Force | Out-Null
-Copy-Item -Path (Join-Path $PSScriptRoot "icons\$Set\ico\*.ico") -Destination $target -Force
+Copy-Item -Path (Join-Path $repo "icons\$Set\ico\*.ico") -Destination $target -Force
 
 # Remember what each place shows now, unless it already shows one of ours.
 $backup = Join-Path $folder 'previous.json'
@@ -91,7 +92,7 @@ Set-BinPicture $places $bin
 
 if ($AllFolders) {
   Write-Step 'Changing plain folders. Windows will ask for approval.'
-  $run = '-NoProfile -ExecutionPolicy Bypass -File "{0}" -Icon "{1}"' -f (Join-Path $PSScriptRoot 'tools\plain-folders.ps1'), (Join-Path $PSScriptRoot "icons\$Set\ico\folder.ico")
+  $run = '-NoProfile -ExecutionPolicy Bypass -File "{0}" -Icon "{1}"' -f (Join-Path $PSScriptRoot 'plain-folders.ps1'), (Join-Path $repo "icons\$Set\ico\folder.ico")
   try {
     $done = Start-Process powershell -ArgumentList $run -Verb RunAs -WindowStyle Hidden -Wait -PassThru
     if ($done.ExitCode) { Write-Warning 'Plain folders could not be changed. The other icons are in place.' }

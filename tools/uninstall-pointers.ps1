@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Removes the pointers install.ps1 added and puts your earlier ones back.
+  Removes the pointers install-pointers.cmd added and puts your earlier ones back.
 
 .DESCRIPTION
   If you're using one of the packs, the pointers you had before come back. If you've since switched to something
@@ -16,7 +16,7 @@
 param([string]$Destination, [string]$RegistryPath)
 
 $ErrorActionPreference = 'Stop'
-. (Join-Path $PSScriptRoot 'tools\common.ps1')
+. (Join-Path $PSScriptRoot 'common.ps1')
 if (-not $RegistryPath) { $RegistryPath = $LiveRegistryPath }
 if (-not $Destination) { $Destination = "%LOCALAPPDATA%\$FolderName" }
 $folder = [Environment]::ExpandEnvironmentVariables($Destination)

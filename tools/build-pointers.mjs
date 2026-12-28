@@ -1,21 +1,21 @@
 // Draws every pointer and writes packs/<Name>/*.ani
-//   node build.mjs           all packs
-//   node build.mjs koi       just one, or several: koi,mochi
+//   node tools/build-pointers.mjs           all packs
+//   node tools/build-pointers.mjs koi       just one, or several: koi,mochi
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 import { mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { join, dirname } from 'node:path';
-import { bitmap } from './tools/bitmap.mjs';
+import { join } from 'node:path';
+import { bitmap } from './bitmap.mjs';
 
 const require = createRequire(import.meta.url);
 const { createCanvas, Path2D } = require('@napi-rs/canvas');
 const { pngQuantizeSync } = require('@napi-rs/image');
 globalThis.Path2D = Path2D;
-require('./src/art.js');
+require('../src/art.js');
 const { PACKS, ROLES, hotspot, paint, timing } = globalThis.Fezcurico;
-const here = dirname(fileURLToPath(import.meta.url));
+const here = fileURLToPath(new URL('..', import.meta.url));
 
 // 100, 125, 150, 175, 200, 300 and 400% of the standard 32 px pointer.
 // 32 and 48 are stored uncompressed, the way Windows' own pointers are. The rest are PNG, which keeps files small.

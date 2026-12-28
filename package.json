@@ -6,7 +6,7 @@
   "license": "MIT",
   "type": "commonjs",
   "scripts": {
-    "build": "node build.mjs && node build-icons.mjs",
+    "build": "node tools/build-pointers.mjs && node tools/build-icons.mjs",
     "previews": "node tools/previews.mjs",
     "test": "powershell -NoProfile -ExecutionPolicy Bypass -File tests/pointers.tests.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File tests/install.tests.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File tests/icons.tests.ps1"
   },

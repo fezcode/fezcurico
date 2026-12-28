@@ -60,8 +60,8 @@ function Snapshot($path) {   # every key and value below a path
   ($keys | ForEach-Object { $k = $_; $k.Name; $k.GetValueNames() | Sort-Object | ForEach-Object { "  $_|$($k.GetValueKind($_))|$($k.GetValue($_, $null, 'DoNotExpandEnvironmentNames'))" } }) -join "`n"
 }
 function FolderState { ($folders.Values | ForEach-Object { "$_|$((Get-Item -LiteralPath $_).Attributes)"; Get-ChildItem -LiteralPath $_ -Force | ForEach-Object { "$($_.Name)|$($_.Attributes)|$([Convert]::ToBase64String([IO.File]::ReadAllBytes($_.FullName)))" } }) -join "`n" }
-function Install($set) { & (Join-Path $repo 'install-icons.ps1') -Set $set -Destination $dest -SoftwarePath $soft -Folders $folders *> $null }
-function Uninstall { & (Join-Path $repo 'uninstall-icons.ps1') -Destination $dest -SoftwarePath $soft -Folders $folders *> $null }
+function Install($set) { & (Join-Path $repo 'tools\install-icons.ps1') -Set $set -Destination $dest -SoftwarePath $soft -Folders $folders *> $null }
+function Uninstall { & (Join-Path $repo 'tools\uninstall-icons.ps1') -Destination $dest -SoftwarePath $soft -Folders $folders *> $null }
 function Live {
   (Snapshot "$LiveSoftwarePath\Microsoft\Windows\CurrentVersion\Explorer\CLSID") + (Snapshot "$LiveSoftwarePath\Classes\Applications\Explorer.exe") +
   (Snapshot 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Icons') +

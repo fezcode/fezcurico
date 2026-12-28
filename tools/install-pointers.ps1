@@ -5,7 +5,7 @@
 .DESCRIPTION
   1. Copies the pointers to %LOCALAPPDATA%\fezcurico, so this folder can be deleted afterwards.
   2. Adds all ten packs to the list in Mouse Properties > Pointers.
-  3. Saves the pointers you use now, then switches to the pack you choose. uninstall.ps1 puts yours back.
+  3. Saves the pointers you use now, then switches to the pack you choose. uninstall-pointers.cmd puts yours back.
 
   Only your own user account changes. No admin rights needed. Run it again any time to switch packs.
 
@@ -23,7 +23,7 @@
   The registry key to write. For tests.
 
 .EXAMPLE
-  powershell -ExecutionPolicy Bypass -File .\install.ps1 -Pack Koi
+  .\install-pointers.cmd -Pack Koi
 #>
 [CmdletBinding()]
 param(
@@ -34,7 +34,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-. (Join-Path $PSScriptRoot 'tools\common.ps1')
+$repo = Split-Path $PSScriptRoot
+. (Join-Path $PSScriptRoot 'common.ps1')
 if (-not $RegistryPath) { $RegistryPath = $LiveRegistryPath }
 # Kept as a %VARIABLE% in the registry, like Windows' own schemes.
 if (-not $Destination) { $Destination = "%LOCALAPPDATA%\$FolderName" }
@@ -43,7 +44,7 @@ $oldFolder = Join-Path (Split-Path $folder) $OldFolderName
 
 foreach ($name in $PackNames) {
   foreach ($file in $Pointers.Values) {
-    if (-not (Test-Path -LiteralPath (Join-Path $PSScriptRoot "packs\$name\$file.ani"))) {
+    if (-not (Test-Path -LiteralPath (Join-Path $repo "packs\$name\$file.ani"))) {
       Write-Host "error: packs\$name\$file.ani is missing. Download the whole repository, or run 'npm install' and 'npm run build'." -ForegroundColor Red
       exit 1
     }
@@ -66,7 +67,7 @@ Write-Step "Copying the pointers to $folder"
 foreach ($name in $PackNames) {
   $target = Join-Path $folder $name
   New-Item -ItemType Directory -Path $target -Force | Out-Null
-  Copy-Item -Path (Join-Path $PSScriptRoot "packs\$name\*.ani") -Destination $target -Force
+  Copy-Item -Path (Join-Path $repo "packs\$name\*.ani") -Destination $target -Force
 }
 
 Write-Step 'Adding the packs to Mouse Properties'

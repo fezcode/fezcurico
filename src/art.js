@@ -1,5 +1,5 @@
 /* Every pointer of every pack, drawn as shapes on a 64 x 64 grid.
-   Used by build.mjs (Node) to make the .ani files and by docs/preview.html (browser).
+   Used by tools/build-pointers.mjs (Node) to make the .ani files and by docs/preview.html (browser).
    Each drawing is a function of t, 0 to 1, and repeats without a seam. */
 (root=>{
 const TAU=Math.PI*2, sin=Math.sin, cos=Math.cos;
