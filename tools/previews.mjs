@@ -8,7 +8,7 @@ const { createCanvas, Path2D } = require('@napi-rs/canvas');
 const WebP = require('node-webpmux');
 globalThis.Path2D = Path2D;
 require('../src/art.js');
-const { PACKS, ROLES, paint } = globalThis.FezCursors;
+const { PACKS, ROLES, paint } = globalThis.Fezcurico;
 
 const me = fileURLToPath(import.meta.url), docs = f => fileURLToPath(new URL('../docs/' + f, import.meta.url));
 const FPS = 20, SCALE = 1.5, WIDTH = 880;

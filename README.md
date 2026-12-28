@@ -1,4 +1,4 @@
-<h1 align="center">fez-cursors</h1>
+<h1 align="center">fezcurico</h1>
 
 <p align="center">
   Four animated mouse pointer packs for Windows.<br>
@@ -49,21 +49,21 @@ Every shape has a light and a dark outline, so it shows up on any background.
 
 You need Windows 10 or 11. No admin rights.
 
-1. [Download the ZIP](https://github.com/fezcode/fez-cursors/archive/refs/heads/main.zip) and extract it.
+1. [Download the ZIP](https://github.com/fezcode/fezcurico/archive/refs/heads/main.zip) and extract it.
 2. Double-click **install-pointers.cmd**.
 3. Choose a pack.
 
 Or from a terminal:
 
 ```powershell
-git clone https://github.com/fezcode/fez-cursors
-cd fez-cursors
+git clone https://github.com/fezcode/fezcurico
+cd fezcurico
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -Pack Koi
 ```
 
 `-Pack` takes `Shard`, `Pinwheel`, `Koi` or `Dewdrop`. Use `-NoSwitch` to add the packs without changing your current pointers.
 
-The script copies the pointers to `%LOCALAPPDATA%\fez-cursors`, adds all four packs to Mouse Properties and saves the pointers you use now. It only changes your own user account.
+The script copies the pointers to `%LOCALAPPDATA%\fezcurico`, adds all four packs to Mouse Properties and saves the pointers you use now. It only changes your own user account.
 
 **To switch packs later**, run it again, or go to **Settings > Bluetooth & devices > Mouse > Additional mouse settings > Pointers**.
 

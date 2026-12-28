@@ -4,10 +4,10 @@ $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot
 . (Join-Path $repo 'tools\common.ps1')
 
-$id = "fez-cursors-test-$PID"
+$id = "fezcurico-test-$PID"
 $root = "HKCU:\Software\$id"
 $key = "$root\Cursors"
-$dest = Join-Path ([IO.Path]::GetTempPath()) "$id\fez-cursors"
+$dest = Join-Path ([IO.Path]::GetTempPath()) "$id\fezcurico"
 $script:failed = 0
 
 function Check($what, $ok) {
@@ -73,6 +73,36 @@ try {
   Install @{ Pack = 'Koi' }
   Uninstall
   Check 'nothing left behind' ((Snapshot $key) -eq $before)
+
+  # Turns a fresh install into one made when the project was called fez-cursors.
+  function Age-Install {
+    Rename-Item -LiteralPath $dest -NewName $OldFolderName
+    foreach ($n in $Pointers.Keys) { Set-Value $key $n (Get-RawValue $key $n).Replace("\$FolderName\", "\$OldFolderName\") 'ExpandString' }
+    foreach ($n in $PackNames) { Set-Value "$key\Schemes" $n (Get-RawValue "$key\Schemes" $n).Replace("\$FolderName\", "\$OldFolderName\") 'ExpandString' }
+  }
+  $old = Join-Path (Split-Path $dest) $OldFolderName
+  foreach ($n in $Pointers.Keys) { Set-Value $key $n "D:\Posy\$n.cur" 'String' }
+  $before = Snapshot $key; $schemesBefore = Snapshot "$key\Schemes"
+
+  foreach ($opts in @{ NoSwitch = $true }, @{ Pack = 'Koi' }) {
+    $want = if ($opts.Pack) { 'Koi' } else { 'Dewdrop' }
+    Write-Host "Install over a fez-cursors install, ending on $want"
+    Install @{ Pack = 'Dewdrop' }
+    Age-Install
+    Install $opts
+    Check 'pointers in use come from the new folder' (@($Pointers.Keys | Where-Object { $v = Get-RawValue $key $_; $v -like "$dest\$want\*" -and (Test-Path -LiteralPath $v) }).Count -eq 17)
+    Check 'old folder gone' (-not (Test-Path -LiteralPath $old))
+    Uninstall
+    Check 'pointers from before fez-cursors come back' ((Snapshot $key) -eq $before)
+  }
+
+  Write-Host 'Uninstall a fez-cursors install directly'
+  Install @{ Pack = 'Dewdrop' }
+  Age-Install
+  Uninstall
+  Check 'earlier pointers back' ((Snapshot $key) -eq $before)
+  Check 'packs unlisted' ((Snapshot "$key\Schemes") -eq $schemesBefore)
+  Check 'old folder gone' (-not (Test-Path -LiteralPath $old))
 
   Write-Host 'Your real settings'
   Check 'not touched by these tests' ((Snapshot $LiveRegistryPath) -eq $liveBefore)

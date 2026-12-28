@@ -10,7 +10,8 @@ $Pointers = [ordered]@{
 }
 
 $LiveRegistryPath = 'HKCU:\Control Panel\Cursors'
-$FolderName = 'fez-cursors'
+$FolderName = 'fezcurico'
+$OldFolderName = 'fez-cursors'   # the project's first name; install.ps1 moves such an install over
 
 function Write-Step($msg) { Write-Host "==> $msg" -ForegroundColor Cyan }
 
@@ -25,15 +26,27 @@ function Set-Value($path, $name, $value, $type) {
 }
 
 # True when the pointer in use is one of ours.
-function Test-OursActive($path) { "$(Get-RawValue $path 'Arrow')" -like "*\$FolderName\*" }
+function Test-OursActive($path) { Test-OurPath (Get-RawValue $path 'Arrow') }
+function Test-OurPath($value) { "$value" -like "*\$FolderName\*" -or "$value" -like "*\$OldFolderName\*" }
+
+# Deletes the packs and the backup, then the folder itself if nothing else is in it.
+function Remove-PackFolder($folder) {
+  if (-not (Test-Path -LiteralPath $folder)) { return }
+  foreach ($name in $PackNames) {
+    $dir = Join-Path $folder $name
+    if (Test-Path -LiteralPath $dir) { Remove-Item -LiteralPath $dir -Recurse -Force }
+  }
+  Remove-Item -LiteralPath (Join-Path $folder 'previous.json') -Force -ErrorAction SilentlyContinue
+  if (-not (Get-ChildItem -LiteralPath $folder -Force)) { Remove-Item -LiteralPath $folder -Force }
+}
 
 # Makes Windows load the pointers named in the registry. No sign-out needed.
 function Update-Pointers($path) {
   if ($path -ne $LiveRegistryPath) { return }   # tests use their own key and must not touch the real pointer
-  if (-not ('FezCursors.Native' -as [type])) {
-    Add-Type -Namespace FezCursors -Name Native -MemberDefinition '[DllImport("user32.dll", SetLastError = true)] public static extern bool SystemParametersInfo(uint action, uint param, IntPtr value, uint flags);'
+  if (-not ('Fezcurico.Native' -as [type])) {
+    Add-Type -Namespace Fezcurico -Name Native -MemberDefinition '[DllImport("user32.dll", SetLastError = true)] public static extern bool SystemParametersInfo(uint action, uint param, IntPtr value, uint flags);'
   }
-  if (-not [FezCursors.Native]::SystemParametersInfo(0x57, 0, [IntPtr]::Zero, 2)) {   # SPI_SETCURSORS, SPIF_SENDCHANGE
+  if (-not [Fezcurico.Native]::SystemParametersInfo(0x57, 0, [IntPtr]::Zero, 2)) {   # SPI_SETCURSORS, SPIF_SENDCHANGE
     Write-Warning 'Windows did not reload the pointers. Sign out and back in to see them.'
   }
 }

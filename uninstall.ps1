@@ -4,7 +4,7 @@
 
 .DESCRIPTION
   If you're using one of the packs, the pointers you had before come back. If you've since switched to something
-  else, that stays. Then the packs are removed from Mouse Properties and %LOCALAPPDATA%\fez-cursors is deleted.
+  else, that stays. Then the packs are removed from Mouse Properties and %LOCALAPPDATA%\fezcurico is deleted.
 
 .PARAMETER Destination
   Where the pointers are kept. For tests.
@@ -20,9 +20,11 @@ $ErrorActionPreference = 'Stop'
 if (-not $RegistryPath) { $RegistryPath = $LiveRegistryPath }
 if (-not $Destination) { $Destination = "%LOCALAPPDATA%\$FolderName" }
 $folder = [Environment]::ExpandEnvironmentVariables($Destination)
+$oldFolder = Join-Path (Split-Path $folder) $OldFolderName   # from when the project was called fez-cursors
 
 if (Test-OursActive $RegistryPath) {
   $backup = Join-Path $folder 'previous.json'
+  if (-not (Test-Path -LiteralPath $backup)) { $backup = Join-Path $oldFolder 'previous.json' }
   # Remove-ItemProperty can't delete a key's default value (the scheme name), so use .NET for all of them.
   $key = (Get-Item -LiteralPath $RegistryPath).OpenSubKey('', $true)
   foreach ($name in @('', 'Scheme Source') + @($Pointers.Keys)) { $key.DeleteValue($name, $false) }
@@ -48,18 +50,12 @@ Write-Step 'Removing the packs from Mouse Properties'
 $schemes = "$RegistryPath\Schemes"
 if (Test-Path -LiteralPath $schemes) {
   foreach ($name in $PackNames) {
-    if ("$(Get-RawValue $schemes $name)" -like "*\$FolderName\*") { Remove-ItemProperty -LiteralPath $schemes -Name $name }
+    if (Test-OurPath (Get-RawValue $schemes $name)) { Remove-ItemProperty -LiteralPath $schemes -Name $name }
   }
 }
 
-if (Test-Path -LiteralPath $folder) {
-  Write-Step "Deleting $folder"
-  foreach ($name in $PackNames) {
-    $dir = Join-Path $folder $name
-    if (Test-Path -LiteralPath $dir) { Remove-Item -LiteralPath $dir -Recurse -Force }
-  }
-  Remove-Item -LiteralPath (Join-Path $folder 'previous.json') -Force -ErrorAction SilentlyContinue
-  if (-not (Get-ChildItem -LiteralPath $folder -Force)) { Remove-Item -LiteralPath $folder -Force }
-}
+Write-Step "Deleting $folder"
+Remove-PackFolder $folder
+Remove-PackFolder $oldFolder
 Write-Host ''
 Write-Host 'Done.' -ForegroundColor Green

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>fez-cursors preview</title>
+<title>fezcurico preview</title>
 <style>
 :root{--bg:#e9edf0;--panel:#f8fafb;--ink:#1c2733;--soft:#566473;--line:#cbd3da;--act:#1f5fbf;--lt:#fbfcfd;--dk:#1d2229}
 @media (prefers-color-scheme:dark){:root{--bg:#2a3038;--panel:#343b45;--ink:#eef2f5;--soft:#b0bbc6;--line:#4a5461;--act:#7fb2ff}}
@@ -54,7 +54,7 @@ canvas{display:block}
 <canvas id="ptr"></canvas>
 <script src="../src/art.js"></script>
 <script>
-const {PACKS,ROLES,hotspot,paint}=FezCursors;
+const {PACKS,ROLES,hotspot,paint}=Fezcurico;
 function show(cv,p,role,t,px){const n=Math.round(px*(devicePixelRatio||1));if(cv.width!==n){cv.width=cv.height=n;cv.style.width=cv.style.height=px+'px'}paint(cv.getContext('2d'),p,role,t,n)}
 let size=32,bg='split',paused=false,clock=0,last=0,hover=null;
 const live=[],box=document.getElementById('packs'),ptr=document.getElementById('ptr');

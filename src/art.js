@@ -249,5 +249,5 @@ function paint(c,p,role,t,n){
   else if(role==='work'){at(c,1,.8,.8,()=>p.k.arrow(c,t));at(c,35,35,.44,()=>p.k.busy(c,t))}
   else{if(BADGE[role])at(c,1.3,1,.74,()=>p.k.arrow(c,t));p.k.mat(c,S[role],t,role)}
 }
-root.FezCursors={PACKS,ROLES,hotspot,paint};
+root.Fezcurico={PACKS,ROLES,hotspot,paint};
 })(globalThis);

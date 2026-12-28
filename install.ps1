@@ -3,7 +3,7 @@
   Installs the Shard, Pinwheel, Koi and Dewdrop animated mouse pointers and switches to one of them.
 
 .DESCRIPTION
-  1. Copies the pointers to %LOCALAPPDATA%\fez-cursors, so this folder can be deleted afterwards.
+  1. Copies the pointers to %LOCALAPPDATA%\fezcurico, so this folder can be deleted afterwards.
   2. Adds all four packs to the list in Mouse Properties > Pointers.
   3. Saves the pointers you use now, then switches to the pack you choose. uninstall.ps1 puts yours back.
 
@@ -38,6 +38,7 @@ if (-not $RegistryPath) { $RegistryPath = $LiveRegistryPath }
 # Kept as a %VARIABLE% in the registry, like Windows' own schemes.
 if (-not $Destination) { $Destination = "%LOCALAPPDATA%\$FolderName" }
 $folder = [Environment]::ExpandEnvironmentVariables($Destination)
+$oldFolder = Join-Path (Split-Path $folder) $OldFolderName
 
 foreach ($name in $PackNames) {
   foreach ($file in $Pointers.Values) {
@@ -73,6 +74,20 @@ if (-not (Test-Path -LiteralPath $schemes)) { New-Item -Path $schemes -Force | O
 foreach ($name in $PackNames) {
   $list = ($Pointers.Values | ForEach-Object { "$Destination\$name\$_.ani" }) -join ','
   Set-Value $schemes $name $list 'ExpandString'
+}
+
+# An install from when the project was called fez-cursors: keep its backup and the pointers in use, drop its files.
+if (Test-Path -LiteralPath $oldFolder) {
+  Write-Step "Moving the earlier install out of $oldFolder"
+  $oldBackup = Join-Path $oldFolder 'previous.json'
+  $backup = Join-Path $folder 'previous.json'
+  if ((Test-Path -LiteralPath $oldBackup) -and -not (Test-Path -LiteralPath $backup)) { Copy-Item -LiteralPath $oldBackup -Destination $backup }
+  foreach ($name in $Pointers.Keys) {
+    $value = "$(Get-RawValue $RegistryPath $name)"
+    if ($value -like "*\$OldFolderName\*") { Set-Value $RegistryPath $name $value.Replace("\$OldFolderName\", "\$FolderName\") 'ExpandString' }
+  }
+  Update-Pointers $RegistryPath
+  Remove-PackFolder $oldFolder
 }
 
 if ($Pack -and -not $NoSwitch) {

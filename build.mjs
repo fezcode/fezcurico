@@ -13,7 +13,7 @@ const { createCanvas, Path2D } = require('@napi-rs/canvas');
 const { pngQuantizeSync } = require('@napi-rs/image');
 globalThis.Path2D = Path2D;
 require('./src/art.js');
-const { PACKS, ROLES, hotspot, paint } = globalThis.FezCursors;
+const { PACKS, ROLES, hotspot, paint } = globalThis.Fezcurico;
 const here = dirname(fileURLToPath(import.meta.url));
 
 // 100, 125, 150, 175, 200, 300 and 400% of the standard 32 px pointer.
